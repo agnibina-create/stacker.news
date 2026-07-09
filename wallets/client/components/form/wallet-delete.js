@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { ObstacleButtons } from '@/components/obstacle'
 import { useToast } from '@/components/toast'
-import { useSingleFlight, useWalletDelete } from '@/wallets/client/hooks'
+import { useWalletDelete } from '@/wallets/client/hooks'
 
 export function WalletDeleteObstacle ({ wallet, onClose, onSuccess }) {
   const deleteWallet = useWalletDelete(wallet)
@@ -18,15 +18,13 @@ export function WalletDeleteObstacle ({ wallet, onClose, onSuccess }) {
     }
   }, [deleteWallet, onClose, onSuccess, toaster])
 
-  const [handleConfirm] = useSingleFlight(onConfirm)
-
   return (
     <div className='text-center'>
       <h4 className='mb-3'>Delete wallet</h4>
       <p className='fw-bold'>
         Are you sure you want to delete this wallet?
       </p>
-      <ObstacleButtons onClose={onClose} onConfirm={handleConfirm} confirmText='delete' />
+      <ObstacleButtons onClose={onClose} onConfirm={onConfirm} confirmText='delete' />
     </div>
   )
 }
