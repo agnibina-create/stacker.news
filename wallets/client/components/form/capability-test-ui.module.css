@@ -16,6 +16,8 @@
 .testButton {
   flex-shrink: 0;
   white-space: nowrap;
+  /* keep the designed grey disabled look instead of the shared dimming */
+  --text-button-disabled-opacity: 1;
 }
 .toggle {
   display: inline-flex;
