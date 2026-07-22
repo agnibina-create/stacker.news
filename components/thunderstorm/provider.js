@@ -1,30 +1,40 @@
 import { createContext, useCallback, useContext, useState } from 'react'
 import Thunderstorm from './index'
 
-const ThunderstrikeContext = createContext(() => {})
+const ThunderstormContext = createContext(() => {})
+
+const PRESETS = {
+  strike: { intensity: 'strike' },
+  settlement: {
+    intensity: 'extreme',
+    fog: 'light',
+    duration: 2500,
+    clearDuration: 2500
+  }
+}
 
 export function ThunderstormProvider ({ children }) {
-  const [bolts, setBolts] = useState([])
+  const [storms, setStorms] = useState([])
 
-  const strike = useCallback(() => {
+  const start = useCallback((type = 'strike') => {
     const id = Date.now() + Math.random()
-    setBolts(prev => [...prev, id])
+    setStorms(prev => [...prev, { id, props: PRESETS[type] || PRESETS.strike }])
   }, [])
 
   const remove = useCallback((id) => {
-    setBolts(prev => prev.filter(b => b !== id))
+    setStorms(prev => prev.filter(storm => storm.id !== id))
   }, [])
 
   return (
-    <ThunderstrikeContext.Provider value={strike}>
-      {bolts.map(id => (
-        <Thunderstorm key={id} intensity='strike' onDone={() => remove(id)} />
+    <ThunderstormContext.Provider value={start}>
+      {storms.map(({ id, props }) => (
+        <Thunderstorm key={id} {...props} onDone={() => remove(id)} />
       ))}
       {children}
-    </ThunderstrikeContext.Provider>
+    </ThunderstormContext.Provider>
   )
 }
 
-export function useThunderstrike () {
-  return useContext(ThunderstrikeContext)
+export function useThunderstorm () {
+  return useContext(ThunderstormContext)
 }
